@@ -27,11 +27,18 @@ jobs:
       - name: Build
         run: uv build
 
-      # Optional, but recommended: run smoke tests on distributions
       - name: Smoke test (wheel)
-        run: uv run --isolated --no-project --with dist/*.whl tests/smoke_test.py
+        run: >-
+          uv run --isolated --no-project
+          --with dist/*.whl
+          --with pytest --with pytest-asyncio
+          pytest tests/ -m "not live"
       - name: Smoke test (source distribution)
-        run: uv run --isolated --no-project --with dist/*.tar.gz tests/smoke_test.py
+        run: >-
+          uv run --isolated --no-project
+          --with dist/*.tar.gz
+          --with pytest --with pytest-asyncio
+          pytest tests/ -m "not live"
 
       - name: Upload distributions as artifacts
         uses: actions/upload-artifact@v7.0.2
