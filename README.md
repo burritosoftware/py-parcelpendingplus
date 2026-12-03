@@ -19,7 +19,8 @@ Requires Python 3.10+ and an `aiohttp` session.
 
 ## Usage
 > [!NOTE]  
-> There is a Home Assistant integration at 
+> There is a Home Assistant integration available in the Home Assistant Marketplace/HACS: search for `Parcel Pending`. Learn more: [burritosoftware/ha-parcel-pending](https://github.com/burritosoftware/ha-parcel-pending)
+
 ```python
 import asyncio
 

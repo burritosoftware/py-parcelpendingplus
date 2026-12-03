@@ -1,6 +1,6 @@
 [project]
 name = "parcelpendingplus"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python library for Parcel Pending (PLUS) smart lockers"
 readme = "README.md"
 license = { text = "MIT" }
